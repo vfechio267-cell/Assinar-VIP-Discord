@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VXx1t3r - VIP Store</title>
+    <style>
+        /* Cores oficiais baseadas no tema Dark do Discord */
+        :root {
+            --bg-color: #0f111a;
+            --card-bg: #1a1d2e;
+            --discord-dark: #2f3136;
+            --discord-input: #202225;
+            --primary-color: #5865F2; /* Roxo Blurple do Discord */
+            --accent-color: #9b5de5;
+            --text-color: #ffffff;
+            --text-muted: #b9bbbe;
+            --success-color: #248046; /* Verde de sucesso do Discord */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'GG Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Container Principal */
+        .container {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            padding-bottom: 30px;
+        }
+
+        /* Banner Superior */
+        .banner {
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            position: relative;
+        }
+
+        /* Foto de Perfil */
+        .profile-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 5px solid var(--card-bg);
+            background-color: #2c2f33;
+            position: absolute;
+            bottom: -55px;
+            left: 50%;
+            transform: translateX(-50%);
+            object-fit: cover;
+        }
+
+        /* Informações do Servidor */
+        .server-info {
+            margin-top: 65px;
+            padding: 0 20px;
+        }
+
+        .server-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .tag-vip {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        /* Vantagens */
+        .advantages-box {
+            background-color: rgba(0, 0, 0, 0.2);
+            margin: 0 25px 25px 25px;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: left;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .advantages-title {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .advantage-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .advantage-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .advantage-icon {
+            color: #3ba55d;
+            margin-right: 12px;
+            font-weight: bold;
+        }
+
+        /* Preço e Botão */
+        .price-tag {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .price-tag span {
+            font-size: 16px;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .btn-subscribe {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            width: 80%;
+        }
+
+        .btn-subscribe:hover {
+            background-color: #4752c4;
+        }
+
+        .btn-subscribe:active {
+            transform: scale(0.98);
+        }
+
+        /* Janela Modal do Cartão (Estilo Discord Checkout) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            z-index: 999;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background-color: var(--discord-dark);
+            padding: 24px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .modal-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            background-color: var(--discord-input);
+            border: 1px solid rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 4px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 16px;
+        }
+
+        /* Rodapé do Modal com Botões do Discord */
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 28px;
+            background-color: #202225;
+            margin: 28px -24px -24px -24px;
+            padding: 16px 24px;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        .btn-cancel {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 500;
+            padding: 10px 20px;
+        }
+
+        .btn-cancel:hover {
+            text-decoration: underline;
+        }
+
+        .btn-submit {
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #1a6535;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 22px;
+            cursor: pointer;
+        }
+        
+        .close-modal:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="banner">
+            <img class="profile-img" src="https://www.pngarts.com/files/8/Sad-Anime-Girl-PNG-Image-Background.png" alt="Perfil VXx1t3r">
+        </div>
+        
+        <div class="server-info">
+            <h1 class="server-name">VXx1t3r</h1>
+            <span class="tag-vip">Premium Club</span>
+        </div>
+
+        <div class="advantages-box">
+            <div class="advantages-title">Vantagens Exclusivas do VIP</div>
+            <div class="advantage-item">
+                <span class="advantage-icon">✓</span> Nome totalmente colorido no chat
+            </div>
+            <div class="advantage-item">
+                <span class="advantage-icon">✓</span> Acesso ao painel VIP único do servidor
+            </div>
+            <div class="advantage-item">
+                <span class="advantage-icon">✓</span> Cargo de alta importância
+            </div>
+            <div class="advantage-item">
+                <span class="advantage-icon">✓</span> Recebimento direto de chaves e passes do painel
+            </div>
+        </div>
+
+        <div class="price-tag">R$ 2,99 <span>/ único</span></div>
+        <button class="btn-subscribe" id="openModalBtn">Assinar VIP Agora</button>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-card">
+            <button class="close-modal" id="closeModalBtn">&times;</button>
+            <h2 class="modal-title">Adicionar forma de pagamento</h2>
+            <p class="modal-subtitle">Insira os detalhes do seu cartão de crédito para concluir a compra do VIP.</p>
+            
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label for="cardNumber">Número do Cartão</label>
+                    <input type="text" id="cardNumber" placeholder="4000 1234 5678 9010" maxlength="19" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="cardExpiry">Data de Validade</label>
+                        <input type="text" id="cardExpiry" placeholder="MM/AA" maxlength="5" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="cardCvv">Código de Segurança (CVV)</label>
+                        <input type="password" id="cardCvv" placeholder="123" maxlength="4" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="cardName">Nome no Cartão</label>
+                    <input type="text" id="cardName" placeholder="João S Silva" required>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" id="cancelBtn">Cancelar</button>
+                    <button type="submit" class="btn-submit">Salvar Cartão</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const openModalBtn = document.getElementById('openModalBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const paymentForm = document.getElementById('paymentForm');
+        
+        const cardNumberInput = document.getElementById('cardNumber');
+        const cardExpiryInput = document.getElementById('cardExpiry');
+
+        // --- MÁSCARAS DE DIGITAÇÃO AUTOMÁTICA ---
+
+        // Espaço a cada 4 dígitos no número do cartão
+        cardNumberInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, ''); // Remove tudo que não for número
+            let formattedValue = '';
+            
+            for (let i = 0; i < value.length; i++) {
+                if (i > 0 && i % 4 === 0) {
+                    formattedValue += ' '; // Adiciona o espaço a cada 4 números
+                }
+                formattedValue += value[i];
+            }
+            e.target.value = formattedValue;
+        });
+
+        // Adiciona a barra '/' após 2 dígitos no campo de validade (MM/AA)
+        cardExpiryInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, ''); // Remove o que não é número
+            
+            if (value.length > 2) {
+                e.target.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            } else {
+                e.target.value = value;
+            }
+        });
+
+        // --- CONTROLE DOS MODAIS ---
+
+        openModalBtn.addEventListener('click', () => {
+            modalOverlay.classList.add('active');
+        });
+
+        const hideModal = () => {
+            modalOverlay.classList.remove('active');
+        };
+
+        closeModalBtn.addEventListener('click', hideModal);
+        cancelBtn.addEventListener('click', hideModal);
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                hideModal();
+            }
+        });
+
+        // Envio e redirecionamento final
+        paymentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            window.location.href = "https://pt.anotepad.com/note/read/j9drwsmd";
+        });
+    </script>
+</body>
+</html>
+
